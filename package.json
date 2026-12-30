@@ -1,0 +1,62 @@
+{
+  "name": "nestjs-throttler-ioredis",
+  "version": "0.1.0",
+  "description": "Redis storage for @nestjs/throttler with ioredis. Works with NestJS 11 and 12, and replaces @nest-lab/throttler-storage-redis without code changes.",
+  "keywords": [
+    "nestjs",
+    "nest",
+    "throttler",
+    "rate-limit",
+    "rate-limiting",
+    "redis",
+    "ioredis",
+    "throttler-storage"
+  ],
+  "license": "MIT",
+  "author": "aliassar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliassar/nestjs-throttler-ioredis.git"
+  },
+  "bugs": "https://github.com/aliassar/nestjs-throttler-ioredis/issues",
+  "homepage": "https://github.com/aliassar/nestjs-throttler-ioredis#readme",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node -r @swc-node/register --test --test-timeout=30000 test/*.test.ts",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "peerDependencies": {
+    "@nestjs/throttler": "^6.0.0",
+    "ioredis": "^5.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/platform-express": "^12.8.0",
+    "@nestjs/throttler": "^6.8.0",
+    "@swc-node/register": "^1.12.1",
+    "@swc/core": "^1.16.32",
+    "@types/node": "^22.20.8",
+    "ioredis": "^5.11.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3"
+  }
+}
